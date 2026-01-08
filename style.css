@@ -1,0 +1,213 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 600px;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 18px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+.main-title {
+    text-align: center;
+    color: #000;       
+    font-size: 28px;    
+    font-weight: bold;
+    margin: 10px 0 25px 0; 
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    width: 120px;
+}
+
+/* Progress Bar */
+.progress-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.progress-container::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ddd;
+    transform: translateY(-50%);
+}
+
+.progress {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 4px;
+    background: #6a1b9a;
+    width: 0%;
+    transform: translateY(-50%);
+}
+
+.step {
+    width: 32px;
+    height: 32px;
+    background: #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.step.active {
+    background: #6a1b9a;
+    color: white;
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+}
+.form-step.active {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+}
+.required {
+    color: red;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 3px;
+    display: block;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 25px;
+    background: #6a1b9a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+    background: #8e24aa; 
+}
+button:disabled { 
+    background: #ccc; 
+    cursor: not-allowed;
+}
+
+/* Verify */
+.verify-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+.verify-row strong {
+    width: 150px;
+    font-weight: 500;
+}
+.verify-row span {
+    flex: 1;
+}
+
+/* Success */
+#successMessage {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #f4f6f8;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: green;  
+    font-size: 24px;
+    z-index: 100;
+}
+
+.tick-circle {
+    font-size: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: green;   
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+@media (max-width: 500px) { 
+    .buttons {
+        flex-direction: column;
+    } 
+    .buttons button {
+        width: 100%;
+        margin-bottom: 10px;
+    } 
+    .verify-row {
+        flex-direction: column;
+    } 
+    .verify-row strong {
+        width: 100%;
+        margin-bottom: 3px;
+    } 
+}

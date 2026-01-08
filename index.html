@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Onboarding Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="formContainer">
+
+    <div class="logo">
+        <img src="logo.webp" alt="Logo">
+    </div>
+
+    <h2 class="main-title">Onboarding Details</h2>
+
+    <!-- Progress -->
+    <div class="progress-container" id="progressContainer">
+        <div class="progress" id="progress"></div>
+        <div class="step active">1</div>
+        <div class="step">2</div>
+        <div class="step">3</div>
+        <div class="step">4</div>
+    </div>
+
+    <form id="onboardingForm">
+        <!-- STEP 1: PERSONAL -->
+        <div class="form-step active">
+            <h3>Personal Details</h3>
+
+            <label>Full Name <span class="required">*</span></label>
+            <input id="name">
+            <span class="error" id="nameError"></span>
+
+            <label>Email <span class="required">*</span></label>
+            <input id="email">
+            <span class="error" id="emailError"></span>
+
+            <label>Phone <span class="required">*</span></label>
+            <input id="phone">
+            <span class="error" id="phoneError"></span>
+
+            <label>Date of Birth <span class="required">*</span></label>
+            <input id="dob" placeholder="dd/mm/yyyy">
+            <span class="error" id="dobError"></span>
+
+            <label>Address Line 1 <span class="required">*</span></label>
+            <input id="address1">
+            <span class="error" id="address1Error"></span>
+
+            <label>Address Line 2</label>
+            <input id="address2">
+
+            <label>City <span class="required">*</span></label>
+            <input id="city">
+            <span class="error" id="cityError"></span>
+
+            <label>State <span class="required">*</span></label>
+            <input id="state">
+            <span class="error" id="stateError"></span>
+
+            <label>Postal Code <span class="required">*</span></label>
+            <input id="postal">
+            <span class="error" id="postalError"></span>
+
+            <label>Country <span class="required">*</span></label>
+            <input id="country">
+            <span class="error" id="countryError"></span>
+        </div>
+
+        <!-- STEP 2: EDUCATION -->
+        <div class="form-step">
+            <h3>Education</h3>
+
+            <label>Highest Qualification <span class="required">*</span></label>
+            <select id="qualification">
+                <option value="">Select</option>
+                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                <option value="Master's Degree">Master's Degree</option>
+            </select>
+            <span class="error" id="qualificationError"></span>
+
+            <label>College/University <span class="required">*</span></label>
+            <input id="college">
+            <span class="error" id="collegeError"></span>
+
+            <label>Graduation Year <span class="required">*</span></label>
+            <input id="graduation" type="number" placeholder="YYYY" min="1900" max="2100">
+            <span class="error" id="graduationError"></span>
+
+            <label>CGPA <span class="required">*</span></label>
+            <input id="cgpa" placeholder="e.g., 8.75">
+            <span class="error" id="cgpaError"></span>
+        </div>
+
+        <!-- STEP 3: EXPERIENCE -->
+        <div class="form-step">
+            <h3>Experience (Optional)</h3>
+            <label>Company Name</label>
+            <input id="company">
+
+            <label>Experience (Years)</label>
+            <input id="experience">
+
+            <label>Skills</label>
+            <textarea id="skills"></textarea>
+        </div>
+
+        <!-- STEP 4: VERIFY -->
+        <div class="form-step">
+            <h3>Verify Details</h3>
+            <div class="verify-row"><strong>Name:</strong> <span id="vName"></span></div>
+            <div class="verify-row"><strong>Email:</strong> <span id="vEmail"></span></div>
+            <div class="verify-row"><strong>Phone:</strong> <span id="vPhone"></span></div>
+            <div class="verify-row"><strong>DOB:</strong> <span id="vDob"></span></div>
+            <div class="verify-row"><strong>Address:</strong> <span id="vAddress"></span></div>
+            <div class="verify-row"><strong>Qualification:</strong> <span id="vQualification"></span></div>
+            <div class="verify-row"><strong>College:</strong> <span id="vCollege"></span></div>
+            <div class="verify-row"><strong>Graduation Year:</strong> <span id="vGraduation"></span></div>
+            <div class="verify-row"><strong>CGPA:</strong> <span id="vCgpa"></span></div>
+            <div class="verify-row"><strong>Company:</strong> <span id="vCompany"></span></div>
+            <div class="verify-row"><strong>Experience:</strong> <span id="vExperience"></span></div>
+            <div class="verify-row"><strong>Skills:</strong> <span id="vSkills"></span></div>
+        </div>
+
+        <div class="buttons">
+            <button type="button" id="prevBtn" disabled>Previous</button>
+            <button type="button" id="nextBtn">Next</button>
+        </div>
+    </form>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div class="success" id="successMessage">
+    <div class="tick-circle">✔</div>
+   Form Submitted Successfully
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
